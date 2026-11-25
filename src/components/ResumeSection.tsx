@@ -6,10 +6,12 @@ import {
   RESUME_AVAILABILITY,
   RESUME_HEADLINE,
   RESUME_TAGLINE,
+  WORK_EXPERIENCE,
 } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
 import ResumeSidebar from './ResumeSidebar';
 import ExpandableSummaryItem from './ExpandableSummaryItem';
+import ResumeExperienceEntry from './ResumeExperienceEntry';
 
 const ResumeSection: React.FC = () => {
   const { colors } = useColorTheme();
@@ -28,70 +30,85 @@ const ResumeSection: React.FC = () => {
       <Box sx={{ order: { xs: 2, md: 1 }, width: { xs: '100%', md: 'auto' } }}>
         <ResumeSidebar />
       </Box>
-      <Paper
-        elevation={3}
+      <Box
         sx={{
-          padding: { xs: 4, sm: 6 },
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 3,
           flexGrow: 1,
           minWidth: 0,
-          borderRadius: 2,
-          backgroundColor: colors.paperBackground,
-          borderTop: `4px solid ${colors.cardAccentBorder}`,
           order: { xs: 1, md: 2 },
         }}
       >
-        <Typography
-          variant='h4'
-          component='h1'
-          sx={{ color: colors.resumeHeadingText, fontWeight: 700 }}
-        >
-          {DISPLAY_NAME}
-        </Typography>
-
-        <Typography
-          variant='subtitle1'
-          sx={{ color: colors.resumeSubheadingText, fontWeight: 600, mt: 0.5 }}
-        >
-          {RESUME_HEADLINE}
-        </Typography>
-
-        <Typography variant='body2' sx={{ color: colors.resumeSubheadingText, mt: 0.5 }}>
-          {RESUME_AVAILABILITY}
-        </Typography>
-
-        <Divider sx={{ my: 2, borderColor: colors.resumeAccent }} />
-
-        <Box
+        <Paper
+          elevation={3}
           sx={{
-            borderLeft: `3px solid ${colors.resumeAccent}`,
-            pl: 2,
+            padding: { xs: 4, sm: 6 },
+            borderRadius: 2,
+            backgroundColor: colors.paperBackground,
+            borderTop: `4px solid ${colors.cardAccentBorder}`,
           }}
         >
           <Typography
-            variant='body1'
-            sx={{ color: colors.resumeBodyText, fontStyle: 'italic', lineHeight: 1.8 }}
+            variant='h4'
+            component='h1'
+            sx={{ color: colors.resumeHeadingText, fontWeight: 700 }}
           >
-            {RESUME_TAGLINE}
+            {DISPLAY_NAME}
           </Typography>
-        </Box>
 
-        <Divider sx={{ my: 2, borderColor: colors.resumeAccent }} />
+          <Typography
+            variant='subtitle1'
+            sx={{ color: colors.resumeSubheadingText, fontWeight: 600, mt: 0.5 }}
+          >
+            {RESUME_HEADLINE}
+          </Typography>
 
-        <Typography variant='h6' sx={{ color: colors.resumeHeadingText, fontWeight: 700, mb: 1.5 }}>
-          Professional Summary
-        </Typography>
+          <Typography variant='body2' sx={{ color: colors.resumeSubheadingText, mt: 0.5 }}>
+            {RESUME_AVAILABILITY}
+          </Typography>
 
-        <Box component='ul' sx={{ m: 0, pl: 0, listStyle: 'none' }}>
-          {PROFESSIONAL_SUMMARY.map(({ heading, body }, i) => (
-            <ExpandableSummaryItem
-              key={i}
-              heading={heading}
-              body={body}
-              isLast={i === PROFESSIONAL_SUMMARY.length - 1}
-            />
-          ))}
-        </Box>
-      </Paper>
+          <Divider sx={{ my: 2, borderColor: colors.resumeAccent }} />
+
+          <Box
+            sx={{
+              borderLeft: `3px solid ${colors.resumeAccent}`,
+              pl: 2,
+            }}
+          >
+            <Typography
+              variant='body1'
+              sx={{ color: colors.resumeBodyText, fontStyle: 'italic', lineHeight: 1.8 }}
+            >
+              {RESUME_TAGLINE}
+            </Typography>
+          </Box>
+
+          <Divider sx={{ my: 2, borderColor: colors.resumeAccent }} />
+
+          <Typography
+            variant='h6'
+            sx={{ color: colors.resumeHeadingText, fontWeight: 700, mb: 1.5 }}
+          >
+            Professional Summary
+          </Typography>
+
+          <Box component='ul' sx={{ m: 0, pl: 0, listStyle: 'none' }}>
+            {PROFESSIONAL_SUMMARY.map(({ heading, body }, i) => (
+              <ExpandableSummaryItem
+                key={i}
+                heading={heading}
+                body={body}
+                isLast={i === PROFESSIONAL_SUMMARY.length - 1}
+              />
+            ))}
+          </Box>
+        </Paper>
+
+        {WORK_EXPERIENCE.map((entry, i) => (
+          <ResumeExperienceEntry key={i} entry={entry} />
+        ))}
+      </Box>
     </Box>
   );
 };
