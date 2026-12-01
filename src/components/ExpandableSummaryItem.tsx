@@ -23,6 +23,7 @@ const ExpandableSummaryItem: React.FC<Props> = ({ heading, body, isLast, expandA
   return (
     <Box
       component='li'
+      onClick={(e) => e.stopPropagation()}
       sx={{
         color: colors.resumeBodyText,
         lineHeight: 1.8,
@@ -33,10 +34,7 @@ const ExpandableSummaryItem: React.FC<Props> = ({ heading, body, isLast, expandA
       <Box
         role='button'
         tabIndex={0}
-        onClick={(e) => {
-          e.stopPropagation();
-          handleToggle();
-        }}
+        onClick={handleToggle}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleToggle()}
         sx={{
           display: 'flex',
