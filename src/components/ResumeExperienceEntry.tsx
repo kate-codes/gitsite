@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Divider, Paper, Typography } from '@mui/material';
 import { WorkExperienceEntry } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
+import { shuffleArray } from '../utils/shuffleArray';
 
 const YEAR_LABEL_FONT_SIZE = '0.7rem';
+const BULLETS_PER_PAGE = 4;
 
 interface Props {
   entry: WorkExperienceEntry;
@@ -11,6 +13,15 @@ interface Props {
 
 const ResumeExperienceEntry: React.FC<Props> = ({ entry }) => {
   const { colors } = useColorTheme();
+  const [shuffledBullets] = useState(() => shuffleArray(entry.bullets));
+  const [visibleCount, setVisibleCount] = useState(BULLETS_PER_PAGE);
+
+  const visibleBullets = shuffledBullets.slice(0, visibleCount);
+  const hasMore = visibleCount < shuffledBullets.length;
+
+  const handleShowMore = () => {
+    setVisibleCount((count) => Math.min(count + BULLETS_PER_PAGE, shuffledBullets.length));
+  };
 
   return (
     <Paper
@@ -82,7 +93,7 @@ const ResumeExperienceEntry: React.FC<Props> = ({ entry }) => {
           <Divider sx={{ my: 2, borderColor: colors.resumeAccent }} />
 
           <Box component='ul' sx={{ m: 0, pl: 2.5 }}>
-            {entry.bullets.map((bullet, i) => (
+            {visibleBullets.map((bullet, i) => (
               <Typography
                 key={i}
                 component='li'
@@ -90,13 +101,37 @@ const ResumeExperienceEntry: React.FC<Props> = ({ entry }) => {
                 sx={{
                   color: colors.resumeBodyText,
                   lineHeight: 1.8,
-                  mb: i < entry.bullets.length - 1 ? 1 : 0,
+                  mb: i < visibleBullets.length - 1 ? 1 : 0,
                 }}
               >
                 {bullet}
               </Typography>
             ))}
           </Box>
+
+          {hasMore && (
+            <Typography
+              component='button'
+              type='button'
+              onClick={handleShowMore}
+              sx={{
+                display: 'block',
+                mt: 1.5,
+                p: 0,
+                border: 'none',
+                background: 'none',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                color: colors.resumeAccent,
+                cursor: 'pointer',
+                '&:hover': {
+                  textDecoration: 'underline',
+                },
+              }}
+            >
+              show more...
+            </Typography>
+          )}
         </Box>
       </Box>
     </Paper>
