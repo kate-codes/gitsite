@@ -31,6 +31,7 @@ const cards = [
     title: 'Full-Stack',
     description: FULL_STACK_DESCRIPTION,
     art: fullStackArt,
+    compactArt: false,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -51,6 +52,7 @@ const cards = [
     title: 'Backend',
     description: BACKEND_DESCRIPTION,
     art: backendArt,
+    compactArt: true,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -71,6 +73,7 @@ const cards = [
     title: 'Frontend',
     description: FRONTEND_DESCRIPTION,
     art: frontendArt,
+    compactArt: true,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -91,6 +94,7 @@ const cards = [
     title: 'API Architect',
     description: API_ARCHITECT_DESCRIPTION,
     art: apiArchitectArt,
+    compactArt: false,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -112,6 +116,7 @@ const cards = [
     title: 'Cloud Platforms',
     description: CLOUD_PLATFORMS_DESCRIPTION,
     art: cloudPlatformsArt,
+    compactArt: false,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -127,9 +132,10 @@ const cards = [
     ),
   },
   {
-    title: 'AI & Machine Learning',
+    title: 'AI & ML',
     description: AI_MACHINE_LEARNING_DESCRIPTION,
     art: aiMachineLearningArt,
+    compactArt: true,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -153,6 +159,7 @@ const cards = [
     title: 'Technical Leadership',
     description: TECHNICAL_LEADERSHIP_DESCRIPTION,
     art: technicalLeadershipArt,
+    compactArt: false,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -207,7 +214,14 @@ const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ matchHeight }) => {
               <h3>{card.title}</h3>
               <p>{card.description}</p>
               {card.icon}
-              <span className='card-art' dangerouslySetInnerHTML={{ __html: card.art }} />
+              <span
+                className={card.compactArt ? 'card-art card-art--compact' : 'card-art'}
+                // anchor each SVG to its own top-right corner instead of centering, so it
+                // reads as pinned to the card's corner rather than floating mid-card
+                dangerouslySetInnerHTML={{
+                  __html: card.art.replace('<svg ', '<svg preserveAspectRatio="xMaxYMin meet" '),
+                }}
+              />
             </article>
           </li>
         ))}

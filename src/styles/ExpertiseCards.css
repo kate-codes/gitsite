@@ -31,11 +31,11 @@
 }
 
 .expertise-cards li .card-art {
-  opacity: 0.15;
-  scale: 1.1;
+  opacity: 0;
+  scale: 0.65;
   transition-property: scale, opacity;
-  transition-duration: calc(var(--speed) * 1.2);
-  transition-timing-function: var(--easing);
+  transition-duration: 0.5s, 100ms;
+  transition-timing-function: var(--easing), ease-out;
 }
 
 /* expanded / active state */
@@ -105,11 +105,18 @@
 .expertise-cards article .card-art {
   position: absolute;
   pointer-events: none;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 18%;
+  top: 6%;
+  right: 6%;
+  width: 70%;
+  height: 44%;
+  transform-origin: 100% 0%;
   mask: radial-gradient(135% 135% at 100% 0, #fff 35%, #0000 100%);
+}
+
+/* Backend and Frontend have more positive/negative-space imbalance than the rest,
+   so they need a slightly shorter box to sit comfortably above the description */
+.expertise-cards article .card-art--compact {
+  height: 35%;
 }
 
 .expertise-cards article .card-art svg {
