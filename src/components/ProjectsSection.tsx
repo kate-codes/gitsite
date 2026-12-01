@@ -3,11 +3,8 @@ import { Box, CircularProgress, Link, Paper, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { CONTACT_GITHUB_URL } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
-import { GITHUB_USERNAME, useGitHubRepos } from '../hooks/useGitHubRepos';
+import { useGitHubRepos } from '../hooks/useGitHubRepos';
 import ProjectEntry from './ProjectEntry';
-
-// Fixed (not theme-reactive) since the chart service always renders on a white canvas.
-const CONTRIBUTION_GRAPH_COLOR = '15202B';
 
 const ProjectsSection: React.FC = () => {
   const navigate = useNavigate();
@@ -87,24 +84,6 @@ const ProjectsSection: React.FC = () => {
           </Link>
           .
         </Typography>
-      </Paper>
-
-      <Paper
-        elevation={3}
-        sx={{
-          padding: { xs: 3, sm: 4 },
-          borderRadius: 2,
-          backgroundColor: '#fff',
-          overflow: 'hidden',
-        }}
-      >
-        <Box
-          component='img'
-          src={`https://ghchart.rshah.org/${CONTRIBUTION_GRAPH_COLOR}/${GITHUB_USERNAME}`}
-          alt={`${GITHUB_USERNAME}'s GitHub contribution graph`}
-          loading='lazy'
-          sx={{ display: 'block', width: '100%', height: 'auto', margin: '0 auto' }}
-        />
       </Paper>
 
       {isLoading && (
