@@ -8,6 +8,10 @@ export const APP_BUTTON_TEXT = 'Click here to learn more about Kate!';
 export const APP_DESCRIPTION = 'Welcome to my GitHub Pages Portfolio.';
 export const APP_SUBTEXT =
   'This is a React app with TypeScript and Material UI hosted on GitHub Pages.';
+export const APP_HERO_STATUS = 'available';
+export const APP_HERO_CODE_FILENAME = 'kate.ts';
+export const APP_HERO_SIGNIFIER_LABEL = 'SIGNIFIER — CLICK TO CONTINUE';
+export const APP_HERO_FEEDBACK_LABEL = 'FEEDBACK — TYPING LIVE';
 export const ABOUT_BIO = [
   'Kate Sprague is a Full-Stack Software Engineer local to the Seattle, Washington area. She has earned a Bachelor of Science from the University of Washington school of Computer Science. She combines a strong technical foundation in full-stack development with a background in design, security, and user experience testing.',
   'Her work centers on building modern, full-stack web applications that are secure, scalable, and intuitive from the ground up. She brings hands-on expertise across React, TypeScript, JavaScript, Python, Java, C#, C++, and cloud-based technologies, always with an eye toward creating software that is maintainable, accessible, and genuinely user-centered.',

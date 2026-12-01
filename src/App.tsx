@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import HelloWorldCard from './components/HelloWorldCard';
 import NavBar from './components/NavBar';
@@ -22,7 +22,12 @@ let catLogged = false;
 
 const AppContent: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { colors } = useColorTheme();
+  const isHomePage = location.pathname === '/';
+
+  const baseGradient = `linear-gradient(180deg, ${colors.gradientPrimary} 0%, ${colors.websiteBackground} 100%)`;
+  const blueprintGrid = `repeating-linear-gradient(0deg, ${colors.cardAccentBorder}26 0px, ${colors.cardAccentBorder}26 1px, transparent 1px, transparent 22px), repeating-linear-gradient(90deg, ${colors.cardAccentBorder}26 0px, ${colors.cardAccentBorder}26 1px, transparent 1px, transparent 22px)`;
 
   useEffect(() => {
     if (catLogged) {
@@ -47,11 +52,11 @@ const AppContent: React.FC = () => {
         sx={{
           display: 'flex',
           justifyContent: 'center',
-          alignItems: 'center',
+          alignItems: isHomePage ? 'stretch' : 'center',
           flexGrow: 1,
-          background: `linear-gradient(180deg, ${colors.gradientPrimary} 0%, ${colors.websiteBackground} 100%)`,
+          backgroundImage: isHomePage ? `${blueprintGrid}, ${baseGradient}` : baseGradient,
           padding: 2,
-          transition: 'background 0.3s ease',
+          transition: 'background-image 0.3s ease, background-color 0.3s ease',
         }}
       >
         <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
