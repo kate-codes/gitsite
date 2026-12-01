@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Button, Tooltip, Typography, Paper } from '@mui/material';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import { PaletteViewProps } from '../types';
+import { CONTACT_GITHUB_URL } from '../constants';
 import { palette } from '../theme/palette';
 import { useColorTheme } from '../context/ColorThemeContext';
 import githubLogo from '../assets/images/github_logo.png';
@@ -109,10 +110,36 @@ const PaletteView: React.FC<PaletteViewProps> = ({ onBack }) => {
           >
             Tee Spoon
           </Box>
-          &nbsp;Kate's GitHub account: &nbsp;
-          <br /> It has been updated overtime and drifted away from the artwork in the search for
-          improved usability. Still the illustration is a fun reference to the concept of Category 5
-          cable as a "Cat 5 Disaster."
+          &nbsp;
+          <Box
+            component='a'
+            href={CONTACT_GITHUB_URL}
+            target='_blank'
+            rel='noopener noreferrer'
+            sx={{
+              textDecoration: 'none',
+              color: colors.linkColor,
+              '&:hover': { textDecoration: 'underline' },
+            }}
+          >
+            Kate's GitHub account
+          </Box>
+          .<br /> It has been updated overtime and drifted away from the artwork in the search for
+          improved usability. Still the illustration is a fun reference to the concept of{' '}
+          <Box
+            component='a'
+            href='https://en.wikipedia.org/wiki/Category_5_cable'
+            target='_blank'
+            rel='noopener noreferrer'
+            sx={{
+              textDecoration: 'none',
+              color: colors.linkColor,
+              '&:hover': { textDecoration: 'underline' },
+            }}
+          >
+            Category 5 cable
+          </Box>{' '}
+          as a "Cat 5 Disaster."
         </Typography>
       </Box>
 
