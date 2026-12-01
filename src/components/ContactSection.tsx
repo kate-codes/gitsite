@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Divider, Link, Paper, Typography } from '@mui/material';
+import { Avatar, Box, Divider, Link, Paper, Typography } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -13,6 +13,8 @@ import {
 } from '../constants';
 import BackButton from './BackButton';
 import { useColorTheme } from '../context/ColorThemeContext';
+import { useElementSize } from '../hooks/useElementSize';
+import profilePhoto from '../assets/images/profile_photo_v4.jpg';
 
 const CONTACT_LINKS = new Map<string, { url: string; icon: React.ReactNode; label: string }>([
   [
@@ -44,6 +46,7 @@ const CONTACT_LINKS = new Map<string, { url: string; icon: React.ReactNode; labe
 const ContactSection: React.FC = () => {
   const navigateBack = useNavigateBack();
   const { colors } = useColorTheme();
+  const { ref: headerRef, height: headerHeight } = useElementSize<HTMLDivElement>();
 
   return (
     <Paper
@@ -57,19 +60,44 @@ const ContactSection: React.FC = () => {
         borderTop: `4px solid ${colors.cardAccentBorder}`,
       }}
     >
-      <BackButton onClick={navigateBack} />
-      <Typography
-        variant='h4'
-        component='h2'
-        sx={{ color: colors.cardHeadingText, fontWeight: 700, marginBottom: 1 }}
+      <Box
+        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2 }}
       >
-        Contact
-      </Typography>
-      <Typography variant='body2' sx={{ color: colors.resumeSubheadingText, marginBottom: 3 }}>
-        Get in touch with {DISPLAY_NAME}
-      </Typography>
+        <Box ref={headerRef} sx={{ minWidth: 0 }}>
+          <BackButton onClick={navigateBack} />
+          <Typography
+            variant='h4'
+            component='h2'
+            sx={{ color: colors.cardHeadingText, fontWeight: 700, marginBottom: 1 }}
+          >
+            Contact
+          </Typography>
+          <Typography variant='body2' sx={{ color: colors.resumeSubheadingText }}>
+            Get in touch with {DISPLAY_NAME}
+          </Typography>
+        </Box>
+        <Link
+          href={CONTACT_LINKEDIN_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label='View LinkedIn profile'
+          sx={{ display: 'inline-flex', flexShrink: 0 }}
+        >
+          <Avatar
+            src={profilePhoto}
+            alt={DISPLAY_NAME}
+            sx={{
+              width: headerHeight ? headerHeight * 0.85 : 82,
+              height: headerHeight ? headerHeight * 0.85 : 82,
+              border: `2px solid ${colors.cardAccentBorder}`,
+              transition: 'opacity 0.2s',
+              '&:hover': { opacity: 0.85 },
+            }}
+          />
+        </Link>
+      </Box>
 
-      <Divider sx={{ mb: 3, borderColor: colors.cardAccentBorder }} />
+      <Divider sx={{ mt: 3, mb: 3, borderColor: colors.cardAccentBorder }} />
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {Array.from(CONTACT_LINKS.entries()).map(([name, { url, icon, label }]) =>

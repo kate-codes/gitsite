@@ -14,7 +14,7 @@ import '../styles/ExpertiseCards.css';
 const FULL_STACK_DESCRIPTION =
   'Senior full-stack engineer who ships production systems end-to-end across frontend, backend, and cloud platforms, with a focus on scalable architecture and maintainable code.';
 const BACKEND_DESCRIPTION =
-  'Classical Computer Science foundation with backend depth in Java, Python, C++, and C# (.NET), building scalable systems for enterprise and startup environments.';
+  'Classical Computer Science (B.S.) foundation with backend depth in Java, Python, C++, and C# (.NET), building scalable systems for enterprise and startup environments.';
 const FRONTEND_DESCRIPTION =
   'Frontend specialist crafting performant, accessible (WCAG) interfaces in React with JavaScript and TypeScript, translating design systems into production-ready components.';
 const API_ARCHITECT_DESCRIPTION =

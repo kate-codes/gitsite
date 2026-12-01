@@ -19,7 +19,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { NavLink } from 'react-router-dom';
 import { useMobileNavigation } from '../hooks/useMobileNavigation';
-import githubLogo from '../assets/images/github_logo.png';
+import profilePhoto from '../assets/images/profile_photo_v4.jpg';
 import { DISPLAY_NAME } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
 import '../styles/NavBar.css';
@@ -80,7 +80,7 @@ const NavBar: React.FC = () => {
         <Toolbar sx={{ minHeight: { xs: 64, sm: 72 }, gap: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, flexGrow: 1 }}>
             <Avatar
-              src={githubLogo}
+              src={profilePhoto}
               alt='Home'
               onClick={() => handleNavigate('/')}
               sx={{ width: 36, height: 36, cursor: 'pointer', flexShrink: 0 }}
