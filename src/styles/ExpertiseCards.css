@@ -8,6 +8,7 @@
     0.9883 67.11%, 0.9961 75%, 1 100%
   );
   --speed: 0.6s;
+  --title-line-height: 18px;
   display: flex;
   justify-content: center;
   width: 100%;
@@ -29,7 +30,7 @@
   transition: opacity calc(var(--speed) * 1.2) var(--easing);
 }
 
-.expertise-cards li img {
+.expertise-cards li .card-art {
   opacity: 0.15;
   scale: 1.1;
   transition-property: scale, opacity;
@@ -47,7 +48,7 @@
   --opacity: 0.8;
 }
 
-.expertise-cards [data-active='true'] img {
+.expertise-cards [data-active='true'] .card-art {
   opacity: 0.35;
   scale: 1;
   transition-delay: calc(var(--speed) * 0.25);
@@ -78,6 +79,7 @@
   rotate: 90deg;
   font-size: 0.9rem;
   font-weight: 400;
+  line-height: var(--title-line-height);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -90,24 +92,30 @@
 
 .expertise-cards article p {
   position: absolute;
-  left: calc(var(--base) * 0.5 - 11px);
-  right: calc(var(--base) * 0.5 - 11px);
+  left: calc(var(--base) * 0.5 - (var(--title-line-height) / 2));
+  right: calc(var(--base) * 0.5 - (var(--title-line-height) / 2));
   bottom: calc(1.75rem + 22px + 1.5rem);
   font-size: 14px;
   text-wrap: balance;
   line-height: 1.5;
 }
 
-.expertise-cards article img {
+/* inline SVG art: flattened to currentColor at build time, so it repaints with
+   --card-text (set on the li below) automatically between light and dark mode */
+.expertise-cards article .card-art {
   position: absolute;
   pointer-events: none;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
   padding: 18%;
-  mask: radial-gradient(100% 100% at 100% 0, #fff, #0000);
+  mask: radial-gradient(135% 135% at 100% 0, #fff 35%, #0000 100%);
+}
+
+.expertise-cards article .card-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* list / grid */
@@ -120,7 +128,7 @@
   padding: 0;
   margin: 0;
   height: clamp(360px, 52dvh, 560px);
-  width: 720px;
+  width: 100%;
   max-width: calc(100% - 2rem);
   transition: grid-template-columns var(--speed) var(--easing);
 }
@@ -131,14 +139,7 @@
   overflow: hidden;
   min-width: var(--base);
   border-radius: 8px;
-  border: 1px solid #D89F9A;
-  background: #FEF7EC;
-  color: #5E483D;
-}
-
-/* dark mode overrides */
-.expertise-cards[data-dark='true'] li {
-  background: #0A1426;
-  color: #F5F1E8;
-  border-color: #5A5648;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--card-text);
 }

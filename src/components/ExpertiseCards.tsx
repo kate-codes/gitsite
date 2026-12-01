@@ -1,13 +1,36 @@
 import React from 'react';
 import { useColorTheme } from '../context/ColorThemeContext';
 import { useInteractiveCardGrid } from '../hooks/useInteractiveCardGrid';
+import { palette, supplementaryDarkSkyPalette } from '../theme/palette';
+import fullStackArt from '../assets/images/expertise/fullstack.svg?raw';
+import backendArt from '../assets/images/expertise/backend.svg?raw';
+import frontendArt from '../assets/images/expertise/frontend.svg?raw';
+import apiArchitectArt from '../assets/images/expertise/api-architect.svg?raw';
+import cloudPlatformsArt from '../assets/images/expertise/cloud.svg?raw';
+import aiMachineLearningArt from '../assets/images/expertise/ai.svg?raw';
+import technicalLeadershipArt from '../assets/images/expertise/leadership.svg?raw';
 import '../styles/ExpertiseCards.css';
+
+const FULL_STACK_DESCRIPTION =
+  'Senior full-stack engineer who ships production systems end-to-end across frontend, backend, and cloud platforms, with a focus on scalable architecture and maintainable code.';
+const BACKEND_DESCRIPTION =
+  'Classical Computer Science foundation with backend depth in Java, Python, C++, and C# (.NET), building scalable systems for enterprise and startup environments.';
+const FRONTEND_DESCRIPTION =
+  'Frontend specialist crafting performant, accessible (WCAG) interfaces in React with JavaScript and TypeScript, translating design systems into production-ready components.';
+const API_ARCHITECT_DESCRIPTION =
+  'Designs and implements highly available REST and GraphQL APIs at enterprise scale, with security built in from day one.';
+const CLOUD_PLATFORMS_DESCRIPTION =
+  'Hands-on software architectect for CI/CD composition, compute, containers, serverless, and distributed systems in production across AWS, Google Cloud, and Azure.';
+const AI_MACHINE_LEARNING_DESCRIPTION =
+  'Ships production AI systems with agentic workflows, ANNs, CNNs, GANs, and computer vision solutions for real world problems.';
+const TECHNICAL_LEADERSHIP_DESCRIPTION =
+  'Mentors engineers and leads cross-functional teams, delivering results at institutional scale.';
 
 const cards = [
   {
     title: 'Full-Stack',
-    description:
-      'Senior full-stack engineer with diverse product experience across multiple industries and domains.',
+    description: FULL_STACK_DESCRIPTION,
+    art: fullStackArt,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -26,8 +49,8 @@ const cards = [
   },
   {
     title: 'Backend',
-    description:
-      'Classical Computer Science foundation with backend expertise in Java, Python, and .NET, building scalable, production-ready systems across diverse industries.',
+    description: BACKEND_DESCRIPTION,
+    art: backendArt,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -46,8 +69,8 @@ const cards = [
   },
   {
     title: 'Frontend',
-    description:
-      'Specialist in frontend application development, crafting performant and polished user experiences.',
+    description: FRONTEND_DESCRIPTION,
+    art: frontendArt,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -66,8 +89,8 @@ const cards = [
   },
   {
     title: 'API Architect',
-    description:
-      'Experienced in designing and leading multi-region, highly available API solutions at scale.',
+    description: API_ARCHITECT_DESCRIPTION,
+    art: apiArchitectArt,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -87,7 +110,8 @@ const cards = [
   },
   {
     title: 'Cloud Platforms',
-    description: 'Proficient in software architecture for cloud platforms and distributed systems.',
+    description: CLOUD_PLATFORMS_DESCRIPTION,
+    art: cloudPlatformsArt,
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -102,22 +126,88 @@ const cards = [
       </svg>
     ),
   },
+  {
+    title: 'AI & Machine Learning',
+    description: AI_MACHINE_LEARNING_DESCRIPTION,
+    art: aiMachineLearningArt,
+    icon: (
+      <svg
+        xmlns='http://www.w3.org/2000/svg'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      >
+        <path d='M12 8V4H8' />
+        <rect width='16' height='12' x='4' y='8' rx='2' />
+        <path d='M2 14h2' />
+        <path d='M20 14h2' />
+        <path d='M15 13v2' />
+        <path d='M9 13v2' />
+      </svg>
+    ),
+  },
+  {
+    title: 'Technical Leadership',
+    description: TECHNICAL_LEADERSHIP_DESCRIPTION,
+    art: technicalLeadershipArt,
+    icon: (
+      <svg
+        xmlns='http://www.w3.org/2000/svg'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      >
+        <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
+        <circle cx='9' cy='7' r='4' />
+        <path d='M22 21v-2a4 4 0 0 0-3-3.87' />
+        <path d='M16 3.13a4 4 0 0 1 0 7.75' />
+      </svg>
+    ),
+  },
 ];
 
-const ExpertiseCards: React.FC = () => {
+interface ExpertiseCardsProps {
+  matchHeight?: number;
+}
+
+const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ matchHeight }) => {
   const { isDarkMode } = useColorTheme();
   const { listRef } = useInteractiveCardGrid();
 
+  const cardColors = isDarkMode
+    ? {
+        '--card-bg': supplementaryDarkSkyPalette.colors.midnightNavy.hex,
+        '--card-border': supplementaryDarkSkyPalette.colors.mutedOlive.hex,
+        '--card-text': supplementaryDarkSkyPalette.colors.neutralCream.hex,
+      }
+    : {
+        '--card-bg': palette.colors.floralWhite.hex,
+        '--card-border': palette.colors.rosyTaupe.hex,
+        '--card-text': palette.colors.ashBrown.hex,
+      };
+
   return (
-    <div className='expertise-cards' data-dark={isDarkMode}>
-      <ul ref={listRef} style={{ gridTemplateColumns: Array(cards.length).fill('1fr').join(' ') }}>
+    <div className='expertise-cards' style={cardColors as React.CSSProperties}>
+      <ul
+        ref={listRef}
+        style={{
+          gridTemplateColumns: Array(cards.length).fill('1fr').join(' '),
+          ...(matchHeight ? { height: matchHeight } : {}),
+        }}
+      >
         {cards.map((card) => (
           <li key={card.title} data-active='false'>
             <article>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
               {card.icon}
-              <img src='/apple-icon.png' alt='' />
+              <span className='card-art' dangerouslySetInnerHTML={{ __html: card.art }} />
             </article>
           </li>
         ))}

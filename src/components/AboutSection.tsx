@@ -1,9 +1,12 @@
 import React from 'react';
-import { Box, Paper, Typography, Link } from '@mui/material';
+import { Box, Paper, Typography, Link, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { DISPLAY_NAME, ABOUT_BIO } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
+import { useElementSize } from '../hooks/useElementSize';
 import ExpertiseCards from './ExpertiseCards';
+
+const PAPER_WIDTH_HEIGHT_MATCH_THRESHOLD = 648;
 
 const INLINE_LINKS = new Map<string, string>([
   [
@@ -45,6 +48,15 @@ const renderParagraph = (raw: string, linkColor: string): React.ReactNode => {
 const AboutSection: React.FC = () => {
   const navigate = useNavigate();
   const { colors } = useColorTheme();
+  const theme = useTheme();
+  const isRowLayout = useMediaQuery(theme.breakpoints.up('lg'));
+  const {
+    ref: paperRef,
+    width: paperWidth,
+    height: paperHeight,
+  } = useElementSize<HTMLDivElement>();
+  const matchHeight =
+    isRowLayout && paperWidth >= PAPER_WIDTH_HEIGHT_MATCH_THRESHOLD ? paperHeight : undefined;
 
   return (
     <Box
@@ -56,10 +68,11 @@ const AboutSection: React.FC = () => {
         width: '100%',
       }}
     >
-      <Box sx={{ flexShrink: 0, maxWidth: 560, width: '100%' }}>
-        <ExpertiseCards />
+      <Box sx={{ flexShrink: 0, maxWidth: { xs: '100%', lg: 560 }, width: '100%' }}>
+        <ExpertiseCards matchHeight={matchHeight} />
       </Box>
       <Paper
+        ref={paperRef}
         elevation={3}
         sx={{
           padding: { xs: 4, sm: 6 },
