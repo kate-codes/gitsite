@@ -97,7 +97,7 @@ const PaletteView: React.FC<PaletteViewProps> = ({ onBack }) => {
           />
         </Tooltip>
         <Typography variant='body2' sx={{ color: colors.defaultText, opacity: 0.7, mt: 1 }}>
-          Palette generated from this custom illustration commission by the artist{' '}
+          Palette was originally generated from this custom illustration commission by the artist{' '}
           <Box
             component='a'
             href='mailto:achmadyoungky3@gmail.com'
@@ -107,8 +107,12 @@ const PaletteView: React.FC<PaletteViewProps> = ({ onBack }) => {
               '&:hover': { textDecoration: 'underline' },
             }}
           >
-            Tee Spoon.
+            Tee Spoon
           </Box>
+          &nbsp;Kate's GitHub account: &nbsp;
+          <br /> It has been updated overtime and drifted away from the artwork in the search for
+          improved usability. Still the illustration is a fun reference to the concept of Category 5
+          cable as a "Cat 5 Disaster."
         </Typography>
       </Box>
 

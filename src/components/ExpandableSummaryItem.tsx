@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Collapse, Typography } from '@mui/material';
 import { useColorTheme } from '../context/ColorThemeContext';
-import { useTypewriterEffect } from '../hooks/useTypewriterEffect';
+import { ExpandAllCommand, useTypewriterEffect } from '../hooks/useTypewriterEffect';
 
 const TRIANGLE_VERTICAL_OFFSET = '7px';
 
@@ -9,11 +9,16 @@ interface Props {
   heading: string;
   body: string;
   isLast: boolean;
+  expandAllCommand: ExpandAllCommand;
 }
 
-const ExpandableSummaryItem: React.FC<Props> = ({ heading, body, isLast }) => {
+const ExpandableSummaryItem: React.FC<Props> = ({ heading, body, isLast, expandAllCommand }) => {
   const { colors } = useColorTheme();
-  const { isOpen, displayedText, isTyping, handleToggle } = useTypewriterEffect(body);
+  const { isOpen, displayedText, isTyping, handleToggle } = useTypewriterEffect(
+    body,
+    undefined,
+    expandAllCommand
+  );
 
   return (
     <Box
@@ -28,7 +33,10 @@ const ExpandableSummaryItem: React.FC<Props> = ({ heading, body, isLast }) => {
       <Box
         role='button'
         tabIndex={0}
-        onClick={handleToggle}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleToggle();
+        }}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleToggle()}
         sx={{
           display: 'flex',

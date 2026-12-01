@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Divider, Paper, Typography } from '@mui/material';
 import {
   DISPLAY_NAME,
@@ -9,12 +9,21 @@ import {
   WORK_EXPERIENCE,
 } from '../constants';
 import { useColorTheme } from '../context/ColorThemeContext';
+import { ExpandAllCommand } from '../hooks/useTypewriterEffect';
 import ResumeSidebar from './ResumeSidebar';
 import ExpandableSummaryItem from './ExpandableSummaryItem';
 import ResumeExperienceEntry from './ResumeExperienceEntry';
 
 const ResumeSection: React.FC = () => {
   const { colors } = useColorTheme();
+  const [expandAllCommand, setExpandAllCommand] = useState<ExpandAllCommand>({
+    open: false,
+    version: 0,
+  });
+
+  const handleToggleAll = () => {
+    setExpandAllCommand((prev) => ({ open: !prev.open, version: prev.version + 1 }));
+  };
 
   return (
     <Box
@@ -42,11 +51,13 @@ const ResumeSection: React.FC = () => {
       >
         <Paper
           elevation={3}
+          onClick={handleToggleAll}
           sx={{
             padding: { xs: 4, sm: 6 },
             borderRadius: 2,
             backgroundColor: colors.paperBackground,
             borderTop: `4px solid ${colors.cardAccentBorder}`,
+            cursor: 'pointer',
           }}
         >
           <Typography
@@ -100,6 +111,7 @@ const ResumeSection: React.FC = () => {
                 heading={heading}
                 body={body}
                 isLast={i === PROFESSIONAL_SUMMARY.length - 1}
+                expandAllCommand={expandAllCommand}
               />
             ))}
           </Box>
