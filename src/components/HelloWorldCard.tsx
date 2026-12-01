@@ -50,11 +50,11 @@ const HERO_CODE_TOKENS: CodeToken[] = [
 
 const HERO_CODE_FULL_TEXT = HERO_CODE_TOKENS.map((token) => token.text).join('');
 
-const renderTypedTokens = (
+const renderTypedLines = (
   revealedLength: number,
   roleColorMap: Record<CodeTokenRole, string>
-): React.ReactNode[] => {
-  const nodes: React.ReactNode[] = [];
+): React.ReactNode[][] => {
+  const lines: React.ReactNode[][] = [[]];
   let offset = 0;
 
   for (let i = 0; i < HERO_CODE_TOKENS.length; i++) {
@@ -68,11 +68,30 @@ const renderTypedTokens = (
     const visibleText =
       revealedLength >= tokenEnd ? token.text : token.text.slice(0, revealedLength - offset);
 
-    nodes.push(
-      <Box key={i} component='span' sx={{ color: roleColorMap[token.role] }}>
-        {visibleText}
-      </Box>
-    );
+    const [firstSegment, ...restSegments] = visibleText.split('\n');
+
+    if (firstSegment) {
+      lines[lines.length - 1].push(
+        <Box key={`${i}-0`} component='span' sx={{ color: roleColorMap[token.role] }}>
+          {firstSegment}
+        </Box>
+      );
+    }
+
+    restSegments.forEach((segment, segmentIndex) => {
+      lines.push([]);
+      if (segment) {
+        lines[lines.length - 1].push(
+          <Box
+            key={`${i}-${segmentIndex + 1}`}
+            component='span'
+            sx={{ color: roleColorMap[token.role] }}
+          >
+            {segment}
+          </Box>
+        );
+      }
+    });
 
     offset = tokenEnd;
 
@@ -81,7 +100,7 @@ const renderTypedTokens = (
     }
   }
 
-  return nodes;
+  return lines;
 };
 
 const HelloWorldCard: React.FC<HelloWorldCardProps> = ({ onButtonClick }) => {
@@ -250,27 +269,43 @@ const HelloWorldCard: React.FC<HelloWorldCardProps> = ({ onButtonClick }) => {
               fontSize: { xs: '0.8rem', sm: '1rem', md: '1.15rem', lg: '1.3rem' },
               lineHeight: 1.6,
               whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word',
             }}
           >
-            {renderTypedTokens(displayedText.length, roleColorMap)}
-            {isTyping && (
-              <Box
-                component='span'
-                sx={{
-                  display: 'inline-block',
-                  width: '2px',
-                  height: '1em',
-                  backgroundColor: colors.resumeAccent,
-                  verticalAlign: 'text-bottom',
-                  ml: '1px',
-                  '@keyframes blink': {
-                    '0%, 100%': { opacity: 1 },
-                    '50%': { opacity: 0 },
-                  },
-                  animation: 'blink 0.7s step-start infinite',
-                }}
-              />
+            {renderTypedLines(displayedText.length, roleColorMap).map(
+              (lineNodes, lineIndex, allLines) => (
+                <Box
+                  key={lineIndex}
+                  component='div'
+                  sx={{
+                    whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
+                    // hanging indent: wrapped continuation of a long value reads
+                    // as an indented code line instead of a reflowed paragraph
+                    pl: '2ch',
+                    textIndent: '-2ch',
+                  }}
+                >
+                  {lineNodes}
+                  {isTyping && lineIndex === allLines.length - 1 && (
+                    <Box
+                      component='span'
+                      sx={{
+                        display: 'inline-block',
+                        width: '2px',
+                        height: '1em',
+                        backgroundColor: colors.resumeAccent,
+                        verticalAlign: 'text-bottom',
+                        ml: '1px',
+                        '@keyframes blink': {
+                          '0%, 100%': { opacity: 1 },
+                          '50%': { opacity: 0 },
+                        },
+                        animation: 'blink 0.7s step-start infinite',
+                      }}
+                    />
+                  )}
+                </Box>
+              )
             )}
           </Box>
         </Paper>
