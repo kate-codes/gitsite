@@ -1,4 +1,5 @@
 import React from 'react';
+import { useMediaQuery } from '@mui/material';
 import { useColorTheme } from '../context/ColorThemeContext';
 import { useInteractiveCardGrid } from '../hooks/useInteractiveCardGrid';
 import { palette, supplementaryDarkSkyPalette } from '../theme/palette';
@@ -179,6 +180,8 @@ const cards = [
   },
 ];
 
+const MOBILE_HIDDEN_CARD_TITLES = ['Backend', 'Frontend', 'API Architect'];
+
 interface ExpertiseCardsProps {
   matchHeight?: number;
 }
@@ -186,6 +189,11 @@ interface ExpertiseCardsProps {
 const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ matchHeight }) => {
   const { isDarkMode } = useColorTheme();
   const { listRef } = useInteractiveCardGrid();
+  const isMobile = !useMediaQuery('(min-width: 960px)');
+
+  const visibleCards = isMobile
+    ? cards.filter((card) => !MOBILE_HIDDEN_CARD_TITLES.includes(card.title))
+    : cards;
 
   const cardColors = isDarkMode
     ? {
@@ -204,11 +212,11 @@ const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ matchHeight }) => {
       <ul
         ref={listRef}
         style={{
-          gridTemplateColumns: Array(cards.length).fill('1fr').join(' '),
+          gridTemplateColumns: Array(visibleCards.length).fill('1fr').join(' '),
           ...(matchHeight ? { height: matchHeight } : {}),
         }}
       >
-        {cards.map((card) => (
+        {visibleCards.map((card) => (
           <li key={card.title} data-active='false'>
             <article>
               <h3>{card.title}</h3>
