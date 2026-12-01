@@ -64,8 +64,9 @@ const AboutSection: React.FC = () => {
         display: 'flex',
         flexDirection: { xs: 'column', lg: 'row' },
         alignItems: 'flex-start',
-        gap: 4,
+        gap: 3,
         width: '100%',
+        px: '3%',
       }}
     >
       <Box sx={{ flexShrink: 0, maxWidth: { xs: '100%', lg: 560 }, width: '100%' }}>
