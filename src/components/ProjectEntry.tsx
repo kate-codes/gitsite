@@ -42,19 +42,27 @@ const ProjectEntry: React.FC<Props> = ({ repo }) => {
     >
       {!imageFailed && (
         <Box
-          component='img'
-          src={repo.ogImageUrl}
-          alt=''
-          loading='lazy'
-          onError={() => setImageFailed(true)}
-          sx={{
-            width: '100%',
-            aspectRatio: '1200 / 600',
-            objectFit: 'cover',
-            display: 'block',
-            borderBottom: `3px solid ${colors.cardAccentBorder}`,
-          }}
-        />
+          component='a'
+          href={repo.htmlUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          sx={{ display: 'block' }}
+        >
+          <Box
+            component='img'
+            src={repo.ogImageUrl}
+            alt=''
+            loading='lazy'
+            onError={() => setImageFailed(true)}
+            sx={{
+              width: '100%',
+              aspectRatio: '1200 / 600',
+              objectFit: 'cover',
+              display: 'block',
+              borderBottom: `3px solid ${colors.cardAccentBorder}`,
+            }}
+          />
+        </Box>
       )}
 
       <Box
